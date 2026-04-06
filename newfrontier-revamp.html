@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>New Frontier Real Estate | Discover Your Dream Property</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --red: #C0202A;
+    --red-light: #E8454F;
+    --red-dark: #8C1219;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #9E7A45;
+    --deep: #0D0D0D;
+    --charcoal: #1A1A1A;
+    --slate: #2C2C2C;
+    --mid: #5A5A5A;
+    --light: #F5F0F0;
+    --white: #FFFFFF;
+    --cream: #FAF8F8;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top:0; left:0; width:100%; z-index:100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    transition: background .4s, padding .4s, backdrop-filter .4s;
+  }
+  nav.scrolled {
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    padding: 14px 60px;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 44px; height: 44px;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--white); font-weight: 600;
+  }
+  .nav-logo-text { color: var(--white); }
+  .nav-logo-text strong {
+    display: block; font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600; letter-spacing: 1px;
+  }
+  .nav-logo-text span {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red-light); opacity:.9;
+  }
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 400; transition: color .25s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-4px; left:0;
+    width:0; height:1px; background:var(--red); transition:width .25s;
+  }
+  .nav-links a:hover { color: var(--red-light); }
+  .nav-links a:hover::after { width:100%; }
+  .nav-dropdown { position: relative; }
+  .nav-dropdown-menu {
+    position: absolute; top: calc(100% + 16px); left:-20px;
+    background: rgba(13,13,13,0.96); border:1px solid rgba(201,169,110,.2);
+    padding: 12px 0; min-width: 200px; opacity:0; pointer-events:none;
+    transform: translateY(-8px); transition: all .25s;
+  }
+  .nav-dropdown:hover .nav-dropdown-menu { opacity:1; pointer-events:all; transform:translateY(0); }
+  .nav-dropdown-menu a {
+    display: block; padding: 10px 24px; font-size:12px;
+    letter-spacing:1px; color:rgba(255,255,255,.7);
+  }
+  .nav-dropdown-menu a:hover { color: var(--red-light); background:rgba(192,32,42,.05); }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--red);
+    color: var(--red-light) !important; padding: 10px 24px;
+    font-size: 11px !important; letter-spacing: 2px !important;
+    transition: all .25s !important; cursor:pointer;
+  }
+  .nav-cta:hover { background: var(--red) !important; color: var(--white) !important; }
+  .nav-cta::after { display:none !important; }
+  .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .nav-hamburger span { width:24px; height:1.5px; background:var(--white); transition:.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; height: 100vh; min-height:680px;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset:0;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1c1710 50%, #0D0D0D 100%);
+  }
+  .hero-bg::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,169,110,0.12) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position:absolute; inset:0; opacity:.04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position:relative; z-index:2; padding: 0 60px; max-width:720px;
+    animation: heroFadeIn .9s ease both;
+  }
+  @keyframes heroFadeIn { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:10px; margin-bottom:32px;
+    border:1px solid rgba(192,32,42,.4); padding:8px 20px;
+    animation: heroFadeIn .9s .1s ease both;
+  }
+  .hero-badge-line { width:30px; height:1px; background:var(--red); }
+  .hero-badge span {
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--red-light); font-weight:500;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px,6vw,88px);
+    font-weight: 300; line-height:1.08;
+    color: var(--white); margin-bottom:28px;
+    animation: heroFadeIn .9s .2s ease both;
+  }
+  .hero h1 em { font-style:italic; color: var(--red-light); }
+  .hero p {
+    color: rgba(255,255,255,.55); font-size:15px; line-height:1.75;
+    max-width:500px; margin-bottom:48px;
+    animation: heroFadeIn .9s .3s ease both;
+  }
+  .hero-actions { display:flex; align-items:center; gap:24px; animation: heroFadeIn .9s .4s ease both; }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    padding:16px 40px; font-size:11px; letter-spacing:2.5px;
+    text-transform:uppercase; text-decoration:none; font-weight:600;
+    transition: all .25s; display:inline-block; cursor:pointer; border:none;
+  }
+  .btn-primary:hover { background:var(--red-dark); transform:translateY(-1px); }
+  .btn-ghost {
+    color:rgba(255,255,255,.7); font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; text-decoration:none;
+    display:inline-flex; align-items:center; gap:10px;
+    transition: color .25s;
+  }
+  .btn-ghost:hover { color:var(--gold); }
+  .btn-ghost::after { content:'→'; font-size:16px; transition:transform .25s; }
+  .btn-ghost:hover::after { transform:translateX(4px); }
+
+  .hero-stats {
+    position:absolute; bottom:60px; right:60px; z-index:2;
+    display:flex; gap:40px; animation: heroFadeIn .9s .5s ease both;
+  }
+  .hero-stat { text-align:center; }
+  .hero-stat strong {
+    display:block; font-family:'Cormorant Garamond',serif;
+    font-size:42px; font-weight:300; color:var(--red-light); line-height:1;
+  }
+  .hero-stat span { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.4); }
+
+  .hero-scroll {
+    position:absolute; bottom:60px; left:60px; z-index:2;
+    display:flex; align-items:center; gap:14px; animation: heroFadeIn .9s .6s ease both;
+  }
+  .hero-scroll-line { width:40px; height:1px; background:rgba(192,32,42,.5); }
+  .hero-scroll span { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,.3); }
+
+  /* ── SEARCH BAR ── */
+  .search-section {
+    background: var(--deep); padding: 0 60px;
+    border-bottom: 1px solid rgba(201,169,110,.12);
+  }
+  .search-bar {
+    display:flex; align-items:stretch;
+    max-width:1100px; margin:0 auto;
+  }
+  .search-tab {
+    padding:0 28px; height:64px; display:flex; align-items:center;
+    font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    color:rgba(255,255,255,.4); cursor:pointer; border:none;
+    background:transparent; border-bottom:2px solid transparent;
+    transition:all .25s;
+  }
+  .search-tab.active { color:var(--red-light); border-bottom-color:var(--red); }
+  .search-tab:hover { color:rgba(224,69,79,.7); }
+  .search-divider { width:1px; background:rgba(201,169,110,.15); margin:16px 0; }
+  .search-input-group {
+    flex:1; display:flex; align-items:center; padding:0 24px; gap:12px;
+  }
+  .search-input-group svg { color:rgba(192,32,42,.6); flex-shrink:0; }
+  .search-input-group input {
+    background:none; border:none; outline:none; width:100%;
+    color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px;
+  }
+  .search-input-group input::placeholder { color:rgba(255,255,255,.3); }
+  .search-select {
+    background:none; border:none; border-left:1px solid rgba(201,169,110,.15);
+    color:rgba(255,255,255,.5); font-family:'DM Sans',sans-serif; font-size:13px;
+    padding:0 24px; height:64px; outline:none; cursor:pointer;
+    appearance:none; -webkit-appearance:none;
+  }
+  .search-select option { background:var(--charcoal); }
+  .search-btn {
+    background:var(--red); color:var(--white); border:none; cursor:pointer;
+    padding:0 36px; font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    font-weight:600; font-family:'DM Sans',sans-serif; transition:background .25s;
+  }
+  .search-btn:hover { background:var(--red-dark); }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 60px; }
+  .section-label {
+    display:inline-flex; align-items:center; gap:12px; margin-bottom:20px;
+  }
+  .section-label-line { width:36px; height:1px; background:var(--red); }
+  .section-label span {
+    font-size:10px; letter-spacing:3.5px; text-transform:uppercase;
+    color:var(--red); font-weight:500;
+  }
+  .section-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size: clamp(36px,4vw,56px);
+    font-weight:300; line-height:1.15; color:var(--charcoal);
+  }
+  .section-title em { font-style:italic; }
+  .section-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:60px; }
+  .view-all {
+    font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--red); text-decoration:none; display:flex; align-items:center; gap:8px;
+    transition:gap .25s;
+  }
+  .view-all:hover { gap:14px; }
+
+  /* ── FEATURED PROPERTIES ── */
+  .properties-section { background:var(--cream); }
+  .properties-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+  }
+  .property-card {
+    background:var(--white); position:relative; overflow:hidden;
+    cursor:pointer; transition:transform .3s;
+    display:flex; flex-direction:column;
+  }
+  .property-card:hover { transform:translateY(-4px); }
+  .property-card:hover .property-img { transform:scale(1.05); }
+  .property-img-wrap { overflow:hidden; height:260px; }
+  .property-img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .5s;
+    background:linear-gradient(135deg,#1e1a14 0%,#2c2416 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif; font-size:48px; color:rgba(201,169,110,.2);
+  }
+  .property-label {
+    position:absolute; top:20px; left:20px; z-index:2;
+    background:var(--red); color:var(--white);
+    font-size:9px; letter-spacing:2px; text-transform:uppercase;
+    padding:5px 12px; font-weight:600;
+  }
+  .property-label.rent { background:var(--charcoal); color:var(--red-light); }
+  .property-body { padding:28px 28px 24px; flex:1; display:flex; flex-direction:column; }
+  .property-price {
+    font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:400;
+    color:var(--charcoal); margin-bottom:6px;
+  }
+  .property-price span { font-size:13px; color:var(--mid); font-family:'DM Sans',sans-serif; font-weight:300; }
+  .property-name {
+    font-size:13px; color:var(--mid); margin-bottom:16px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .property-name::before { content:'📍'; font-size:11px; }
+  .property-desc { font-size:13px; line-height:1.65; color:#777; flex:1; margin-bottom:20px; }
+  .property-meta {
+    display:flex; gap:24px; padding-top:20px;
+    border-top:1px solid rgba(0,0,0,.07);
+  }
+  .property-meta-item { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--mid); }
+  .property-meta-item svg { color:var(--gold); }
+  .property-card-footer {
+    padding:16px 28px; background:var(--light);
+    display:flex; align-items:center; justify-content:space-between;
+    border-top:1px solid rgba(0,0,0,.06);
+  }
+  .property-type-badge {
+    font-size:9px; letter-spacing:2px; text-transform:uppercase;
+    border:1px solid rgba(201,169,110,.4); color:var(--gold-dark); padding:4px 10px;
+  }
+  .property-cta {
+    font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--charcoal); text-decoration:none; font-weight:500;
+    transition:color .2s;
+  }
+  .property-cta:hover { color:var(--gold); }
+
+  /* ── CATEGORY TILES ── */
+  .categories-section { background:var(--deep); }
+  .categories-section .section-title { color:var(--white); }
+  .categories-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:60px; }
+  .category-tile {
+    position:relative; height:400px; overflow:hidden; cursor:pointer;
+    display:flex; align-items:flex-end;
+  }
+  .category-bg {
+    position:absolute; inset:0; transition:transform .5s;
+    background-size:cover; background-position:center;
+  }
+  .category-tile:hover .category-bg { transform:scale(1.08); }
+  .category-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.1) 60%);
+    transition:background .3s;
+  }
+  .category-tile:hover .category-overlay { background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.3) 60%); }
+  .category-content { position:relative; z-index:2; padding:36px 36px; width:100%; }
+  .category-icon {
+    width:48px; height:48px; border:1px solid rgba(201,169,110,.4);
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+    font-size:20px; color:var(--gold); transition:background .25s;
+  }
+  .category-tile:hover .category-icon { background:var(--gold); color:var(--deep); }
+  .category-content h3 {
+    font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:300;
+    color:var(--white); margin-bottom:8px;
+  }
+  .category-content p { font-size:12px; color:rgba(255,255,255,.5); letter-spacing:1px; }
+  .category-arrow {
+    position:absolute; right:36px; bottom:36px; z-index:2;
+    width:40px; height:40px; border:1px solid rgba(201,169,110,.4);
+    display:flex; align-items:center; justify-content:center; color:var(--gold);
+    transition:all .25s; font-size:18px;
+  }
+  .category-tile:hover .category-arrow { background:var(--gold); color:var(--deep); }
+
+  /* ── WHY US ── */
+  .why-section { background:var(--light); }
+  .why-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .why-image-col { position:relative; }
+  .why-image-frame {
+    width:100%; aspect-ratio:3/4;
+    background:linear-gradient(135deg,#1a160e 0%,#2a2010 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif; font-size:80px; color:rgba(201,169,110,.15);
+    position:relative;
+  }
+  .why-image-frame::after {
+    content:''; position:absolute; bottom:-20px; right:-20px;
+    width:60%; height:60%; border:1px solid rgba(201,169,110,.25); z-index:-1;
+  }
+  .why-badge-float {
+    position:absolute; bottom:40px; left:-30px;
+    background:var(--gold); padding:24px 28px;
+  }
+  .why-badge-float strong {
+    display:block; font-family:'Cormorant Garamond',serif;
+    font-size:48px; font-weight:300; color:var(--deep); line-height:1;
+  }
+  .why-badge-float span { font-size:10px; letter-spacing:2px; color:var(--deep); opacity:.7; }
+  .why-list { margin-top:48px; display:flex; flex-direction:column; gap:0; }
+  .why-item {
+    display:flex; gap:24px; padding:28px 0;
+    border-bottom:1px solid rgba(0,0,0,.08); transition:background .2s;
+  }
+  .why-item:first-child { border-top:1px solid rgba(0,0,0,.08); }
+  .why-num {
+    font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:300;
+    color:rgba(201,169,110,.2); line-height:1; flex-shrink:0; width:48px;
+    transition:color .25s;
+  }
+  .why-item:hover .why-num { color:rgba(201,169,110,.5); }
+  .why-item-text h4 {
+    font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400;
+    color:var(--charcoal); margin-bottom:8px; margin-top:4px;
+  }
+  .why-item-text p { font-size:13px; line-height:1.7; color:#777; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { background:var(--charcoal); }
+  .testimonials-section .section-title { color:var(--white); }
+  .testimonials-track { display:flex; gap:2px; margin-top:60px; }
+  .testimonial-card {
+    flex:1; background:rgba(255,255,255,.03); border:1px solid rgba(201,169,110,.1);
+    padding:48px 40px;
+    transition:background .25s, border-color .25s;
+  }
+  .testimonial-card:hover { background:rgba(201,169,110,.04); border-color:rgba(201,169,110,.25); }
+  .testimonial-quote {
+    font-family:'Cormorant Garamond',serif; font-size:64px; line-height:1;
+    color:var(--gold); opacity:.3; margin-bottom:20px;
+  }
+  .testimonial-text {
+    font-size:14px; line-height:1.85; color:rgba(255,255,255,.6);
+    font-style:italic; margin-bottom:32px;
+  }
+  .testimonial-author { display:flex; align-items:center; gap:16px; }
+  .testimonial-avatar {
+    width:44px; height:44px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--deep);
+  }
+  .testimonial-author-info strong { display:block; color:var(--white); font-size:14px; }
+  .testimonial-author-info span { font-size:11px; color:rgba(201,169,110,.6); letter-spacing:1px; }
+
+  /* ── CTA STRIP ── */
+  .cta-section {
+    background:var(--gold); padding:80px 60px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .cta-section .section-label .section-label-line { background:var(--deep); opacity:.3; }
+  .cta-section .section-label span { color:var(--deep); opacity:.6; }
+  .cta-section h2 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(36px,4vw,56px); font-weight:300; color:var(--deep);
+  }
+  .cta-right { text-align:right; }
+  .cta-contact { margin-bottom:24px; }
+  .cta-contact p { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(13,13,13,.6); }
+  .cta-contact a {
+    font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:400;
+    color:var(--deep); text-decoration:none; display:block;
+  }
+  .btn-dark {
+    display:inline-block; background:var(--deep); color:var(--gold);
+    padding:16px 40px; font-size:11px; letter-spacing:2.5px; text-transform:uppercase;
+    text-decoration:none; font-weight:600; transition:background .25s; border:none; cursor:pointer;
+  }
+  .btn-dark:hover { background:var(--charcoal); }
+
+  /* ── FOOTER ── */
+  footer {
+    background:var(--deep); padding:80px 60px 40px;
+    border-top:1px solid rgba(201,169,110,.1);
+  }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; margin-bottom:60px; }
+  .footer-brand .nav-logo { margin-bottom:20px; }
+  .footer-brand p { font-size:13px; line-height:1.75; color:rgba(255,255,255,.35); max-width:260px; }
+  .footer-social { display:flex; gap:12px; margin-top:24px; }
+  .social-icon {
+    width:36px; height:36px; border:1px solid rgba(201,169,110,.25);
+    display:flex; align-items:center; justify-content:center;
+    color:rgba(201,169,110,.6); font-size:14px; text-decoration:none;
+    transition:all .25s;
+  }
+  .social-icon:hover { background:var(--gold); color:var(--deep); border-color:var(--gold); }
+  .footer-col h5 {
+    font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold);
+    margin-bottom:24px; font-weight:500;
+  }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .footer-col ul a {
+    font-size:13px; color:rgba(255,255,255,.35); text-decoration:none;
+    transition:color .2s;
+  }
+  .footer-col ul a:hover { color:rgba(201,169,110,.8); }
+  .footer-contact-item { margin-bottom:14px; }
+  .footer-contact-item p { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(201,169,110,.4); margin-bottom:3px; }
+  .footer-contact-item a, .footer-contact-item span {
+    font-size:13px; color:rgba(255,255,255,.4); text-decoration:none;
+  }
+  .footer-bottom {
+    padding-top:32px; border-top:1px solid rgba(255,255,255,.06);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .footer-bottom p { font-size:12px; color:rgba(255,255,255,.2); }
+  .footer-bottom a { color:rgba(201,169,110,.4); text-decoration:none; }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu {
+    position:fixed; inset:0; background:var(--deep); z-index:200;
+    transform:translateX(100%); transition:transform .35s cubic-bezier(.4,0,.2,1);
+    padding:80px 40px 40px;
+    display:flex; flex-direction:column;
+  }
+  .mobile-menu.open { transform:translateX(0); }
+  .mobile-menu-close {
+    position:absolute; top:24px; right:24px; background:none; border:none;
+    color:var(--white); font-size:28px; cursor:pointer;
+  }
+  .mobile-menu nav { display:flex; flex-direction:column; gap:0; }
+  .mobile-menu nav a {
+    font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:300;
+    color:rgba(255,255,255,.7); text-decoration:none; padding:16px 0;
+    border-bottom:1px solid rgba(255,255,255,.07); transition:color .2s;
+  }
+  .mobile-menu nav a:hover { color:var(--gold); }
+  .mobile-menu-contact { margin-top:auto; padding-top:40px; }
+  .mobile-menu-contact p { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:rgba(201,169,110,.5); margin-bottom:8px; }
+  .mobile-menu-contact a { font-size:20px; color:var(--white); text-decoration:none; }
+
+  @media(max-width:1024px) {
+    nav { padding:18px 32px; }
+    nav.scrolled { padding:14px 32px; }
+    section { padding:80px 32px; }
+    .properties-grid { grid-template-columns:1fr 1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; gap:40px; }
+  }
+  @media(max-width:768px) {
+    .nav-links { display:none; }
+    .nav-hamburger { display:flex; }
+    .hero-content { padding:0 32px; }
+    .hero-stats { right:32px; bottom:32px; gap:24px; }
+    .hero-stat strong { font-size:32px; }
+    .hero-scroll { left:32px; bottom:32px; }
+    .search-section { padding:0 32px; }
+    .search-bar { flex-wrap:wrap; }
+    .search-tab { height:48px; padding:0 16px; font-size:10px; }
+    .search-input-group { padding:0 16px; }
+    .search-btn { width:100%; height:52px; }
+    .properties-grid { grid-template-columns:1fr; }
+    .categories-grid { grid-template-columns:1fr; }
+    .why-grid { grid-template-columns:1fr; gap:48px; }
+    .why-badge-float { left:0; }
+    .testimonials-track { flex-direction:column; }
+    .cta-section { flex-direction:column; gap:40px; text-align:center; }
+    .cta-right { text-align:center; }
+    .footer-grid { grid-template-columns:1fr; gap:40px; }
+    .footer-bottom { flex-direction:column; gap:12px; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">NF</div>
+    <div class="nav-logo-text">
+      <strong>New Frontier</strong>
+      <span>Real Estate</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-dropdown">
+      <a href="#">Listings</a>
+      <div class="nav-dropdown-menu">
+        <a href="#">All Properties</a>
+        <a href="#">Apartments</a>
+        <a href="#">Houses &amp; Plots</a>
+        <a href="#">Offices</a>
+      </div>
+    </li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="openMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="closeMenu()">×</button>
+  <nav>
+    <a href="#" onclick="closeMenu()">Listings</a>
+    <a href="#" onclick="closeMenu()">About</a>
+    <a href="#" onclick="closeMenu()">Services</a>
+    <a href="#" onclick="closeMenu()">Blog</a>
+    <a href="#" onclick="closeMenu()">Contact</a>
+  </nav>
+  <div class="mobile-menu-contact">
+    <p>Call Us</p>
+    <a href="tel:0711340449">0711 340 449</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-line"></div>
+      <span>Trusted Real Estate Experts</span>
+    </div>
+    <h1>Discover Your<br/><em>Dream Property</em><br/>Today</h1>
+    <p>Premium residential, commercial, and investment properties across Kenya. We guide you every step of the way with expertise, integrity, and innovation.</p>
+    <div class="hero-actions">
+      <a href="#properties" class="btn-primary">Explore Listings</a>
+      <a href="#contact" class="btn-ghost">Book Consultation</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <strong>200+</strong>
+      <span>Properties</span>
+    </div>
+    <div class="hero-stat">
+      <strong>10+</strong>
+      <span>Years Active</span>
+    </div>
+    <div class="hero-stat">
+      <strong>98%</strong>
+      <span>Client Satisfaction</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- SEARCH BAR -->
+<div class="search-section">
+  <div class="search-bar">
+    <button class="search-tab active" onclick="setTab(this)">For Sale</button>
+    <div class="search-divider"></div>
+    <button class="search-tab" onclick="setTab(this)">For Rent</button>
+    <div class="search-divider"></div>
+    <div class="search-input-group">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search by location, property type…"/>
+    </div>
+    <select class="search-select">
+      <option>Property Type</option>
+      <option>Apartment</option>
+      <option>House</option>
+      <option>Office</option>
+      <option>Land / Plot</option>
+      <option>Maisonette</option>
+    </select>
+    <select class="search-select">
+      <option>Price Range</option>
+      <option>Under 5M</option>
+      <option>5M – 15M</option>
+      <option>15M – 30M</option>
+      <option>30M+</option>
+    </select>
+    <button class="search-btn">Search</button>
+  </div>
+</div>
+
+<!-- FEATURED PROPERTIES -->
+<section class="properties-section" id="properties">
+  <div class="section-header">
+    <div>
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Featured Listings</span>
+      </div>
+      <h2 class="section-title">Curated <em>Properties</em></h2>
+    </div>
+    <a href="#" class="view-all">View All Properties →</a>
+  </div>
+  <div class="properties-grid">
+
+    <!-- Card 1 -->
+    <div class="property-card">
+      <span class="property-label rent">For Rent</span>
+      <div class="property-img-wrap">
+        <div class="property-img">🏢</div>
+      </div>
+      <div class="property-body">
+        <div class="property-price">Ksh 130,000 <span>/ month</span></div>
+        <div class="property-name">Kileleshwa, Nairobi</div>
+        <div class="property-desc">Elegant and modern apartment complex offering spacious living in one of Nairobi's most sought-after addresses.</div>
+        <div class="property-meta">
+          <div class="property-meta-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            4 Beds
+          </div>
+          <div class="property-meta-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 12h16M4 12a8 8 0 0 1 16 0"/><circle cx="12" cy="19" r="2"/></svg>
+            4 Baths
+          </div>
+          <div class="property-meta-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            179 m²
+          </div>
+        </div>
+      </div>
+      <div class="property-card-footer">
+        <span class="property-type-badge">Apartment</span>
+        <a href="#" class="property-cta">View Details →</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="property-card">
+      <span class="property-label">For Sale</span>
+      <div class="property-img-wrap">
+        <div class="property-img">🏠</div>
+      </div>
+      <div class="property-body">
+        <div class="property-price">Ksh 24,000,000</div>
+        <div class="property-name">Kileleshwa, Nairobi</div>
+        <div class="property-desc">Where contemporary luxury meets trendy urban living. Thoughtfully designed spaces with premium finishes throughout.</div>
+        <div class="property-meta">
+          <div class="property-meta-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            4 Beds
+          </div>
+          <div class="property-meta-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 12h16M4 12a8 8 0 0 1 16 0"/><circle cx="12" cy="19" r="2"/></svg>
+            4 Baths
+          </div>
+        </div>
+      </div>
+      <div class="property-card-footer">
+        <span class="property-type-badge">Apartment</span>
+        <a href="#" class="property-cta">View Details →</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="property-card">
+      <span class="property-label">For Sale</span>
+      <div class="property-img-wrap">
+        <div class="property-img">🏡</div>
+      </div>
+      <div class="property-body">
+        <div class="property-price">Call for Price</div>
+        <div class="property-name">Nyali, Mombasa</div>
+        <div class="property-desc">Exquisite standalone maisonette in Nyali's most prestigious neighbourhood. Coastal living redefined.</div>
+        <div class="property-meta">
+          <div class="property-meta-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            4 Beds
+          </div>
+          <div class="property-meta-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            Coastal
+          </div>
+        </div>
+      </div>
+      <div class="property-card-footer">
+        <span class="property-type-badge">Maisonette</span>
+        <a href="#" class="property-cta">View Details →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span>Browse By Category</span>
+  </div>
+  <h2 class="section-title" style="color:var(--white)">What Are You<br/><em>Looking For?</em></h2>
+  <div class="categories-grid">
+    <div class="category-tile">
+      <div class="category-bg" style="background:linear-gradient(135deg,#1a1610 0%,#2c2416 100%)"></div>
+      <div class="category-overlay"></div>
+      <div class="category-content">
+        <div class="category-icon">🏢</div>
+        <h3>Apartments</h3>
+        <p>Modern units · Nairobi &amp; beyond</p>
+      </div>
+      <div class="category-arrow">→</div>
+    </div>
+    <div class="category-tile">
+      <div class="category-bg" style="background:linear-gradient(135deg,#101510 0%,#162016 100%)"></div>
+      <div class="category-overlay"></div>
+      <div class="category-content">
+        <div class="category-icon">🏡</div>
+        <h3>Houses &amp; Plots</h3>
+        <p>Family homes · Investment land</p>
+      </div>
+      <div class="category-arrow">→</div>
+    </div>
+    <div class="category-tile">
+      <div class="category-bg" style="background:linear-gradient(135deg,#101216 0%,#161620 100%)"></div>
+      <div class="category-overlay"></div>
+      <div class="category-content">
+        <div class="category-icon">🏗️</div>
+        <h3>Offices</h3>
+        <p>Commercial spaces · Westlands &amp; CBD</p>
+      </div>
+      <div class="category-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="why-grid">
+    <div class="why-image-col">
+      <div class="why-image-frame">🏛</div>
+      <div class="why-badge-float">
+        <strong>10+</strong>
+        <span>Years of Excellence</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Why Choose Us</span>
+      </div>
+      <h2 class="section-title">Distinctive Excellence<br/>&amp; <em>Integrity</em></h2>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div class="why-item-text">
+            <h4>Expert Guidance</h4>
+            <p>Our experienced agents provide unparalleled support throughout every step of your real estate journey — from first enquiry to final handover.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div class="why-item-text">
+            <h4>Cutting-Edge Technology</h4>
+            <p>Experience our virtual property tours and digital tools that allow you to explore listings from anywhere in the world, at any time.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div class="why-item-text">
+            <h4>Commitment to Excellence</h4>
+            <p>We stand out for our dedication to integrity, innovation, and exceptional client service at every interaction.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Client Stories</span>
+      </div>
+      <h2 class="section-title" style="color:var(--white)">What Our <em>Clients</em> Say</h2>
+    </div>
+  </div>
+  <div class="testimonials-track">
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">I have been working with these guys for years now! With lots of hard work and timely communication, they made sure they delivered the best to me. Highly recommended!</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">J</div>
+        <div class="testimonial-author-info">
+          <strong>John Doe</strong>
+          <span>Property Buyer</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">New Frontier found us the perfect office space in Westlands within two weeks. Their market knowledge and professionalism are second to none.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">A</div>
+        <div class="testimonial-author-info">
+          <strong>Amina Wanjiru</strong>
+          <span>Commercial Client</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">From the initial consultation to getting the keys, everything was seamless. A truly exceptional team that puts clients first every single time.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">M</div>
+        <div class="testimonial-author-info">
+          <strong>Michael Ochieng</strong>
+          <span>Investor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div>
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>Start Your Journey</span>
+    </div>
+    <h2>Discover Your<br/><em>Dream Property</em></h2>
+  </div>
+  <div class="cta-right">
+    <div class="cta-contact">
+      <p>Speak to an Expert</p>
+      <a href="tel:0711340449">0711 340 449</a>
+      <a href="tel:0717567995">0717 567 995</a>
+    </div>
+    <a href="mailto:info@newfrontier.co.ke" class="btn-dark">Get in Touch</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#">
+        <div class="nav-logo-icon">NF</div>
+        <div class="nav-logo-text">
+          <strong>New Frontier</strong>
+          <span>Real Estate</span>
+        </div>
+      </a>
+      <p>Delivering exceptional real estate services across Kenya with integrity, innovation, and a commitment to excellence.</p>
+      <div class="footer-social">
+        <a class="social-icon" href="#" title="Facebook">f</a>
+        <a class="social-icon" href="#" title="Instagram">in</a>
+        <a class="social-icon" href="#" title="Twitter">𝕏</a>
+        <a class="social-icon" href="#" title="LinkedIn">li</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Property Management</a></li>
+        <li><a href="#">Consultation</a></li>
+        <li><a href="#">Sales &amp; Leasing</a></li>
+        <li><a href="#">Land Sales</a></li>
+        <li><a href="#">Investment Advisory</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#">All Properties</a></li>
+        <li><a href="#">Apartments</a></li>
+        <li><a href="#">Houses &amp; Plots</a></li>
+        <li><a href="#">Offices</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+      <div class="footer-contact-item">
+        <p>Address</p>
+        <span>Madonna House, Westlands Road, Ground Floor, Nairobi</span>
+      </div>
+      <div class="footer-contact-item">
+        <p>Email</p>
+        <a href="mailto:info@newfrontier.co.ke">info@newfrontier.co.ke</a>
+      </div>
+      <div class="footer-contact-item">
+        <p>Phone</p>
+        <a href="tel:0717567995">0717 567 995 / 0711 340 449</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 New Frontier Real Estate. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Use</a></p>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Search tabs
+  function setTab(el) {
+    document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Mobile menu
+  function openMenu() { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.property-card, .why-item, .testimonial-card, .category-tile').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
